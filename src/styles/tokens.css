@@ -1,0 +1,55 @@
+:root {
+  /* Fondos cálidos inspirados en Cambalache */
+  --bg-page: #FBF3E2;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1ebe0;
+  --bg-hover: #fbf8f3;
+
+  /* Marca y acentos */
+  --brand-primary: #9e2a2b;       /* Rojo bordó / ladrillo intenso */
+  --brand-primary-hover: #7f2021;
+  --brand-primary-soft: #f9eaea;
+  --brand-earth: #7c6f5b;         /* Marrón cálido del logo circular */
+  --brand-earth-soft: #ece6dc;
+
+  /* Tipografía */
+  --text-primary: #26211c;
+  --text-secondary: #5e554b;
+  --text-muted: #8a8075;
+  --text-on-brand: #ffffff;
+
+  /* Estados */
+  --status-open-bg: #e7f5ec;
+  --status-open-text: #1c6e3d;
+  --status-closed-bg: #fbeaea;
+  --status-closed-text: #a32626;
+  --badge-consult-bg: #fff4df;
+  --badge-consult-text: #8c5a08;
+
+  /* Bordes, sombras y radios */
+  --border-subtle: #e5ddd0;
+  --border-strong: #cfc3b0;
+  --shadow-sm: 0 2px 8px rgba(38, 33, 28, 0.05);
+  --shadow-md: 0 8px 24px rgba(38, 33, 28, 0.10);
+  --shadow-lg: 0 16px 40px rgba(38, 33, 28, 0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 920px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
