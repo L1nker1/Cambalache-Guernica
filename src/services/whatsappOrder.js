@@ -59,6 +59,9 @@ function formatSingleCartItem(item, index) {
         .join(", ");
       lines.push(`   • Gustos: ${summary}`);
     }
+    if (item.flavors.cooking) {
+      lines.push(`   • Cocción: *${item.flavors.cooking === "frita" ? "Frita" : "Horneada"}*`);
+    }
   }
 
   if (item.note) {

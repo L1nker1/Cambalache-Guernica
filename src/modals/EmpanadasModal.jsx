@@ -31,17 +31,25 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
   const [counts, setCounts] = useState({}); // { [flavor]: qty } (para single y dozen)
   const [doublePair, setDoublePair] = useState([]); // [flavor1, flavor2] (para double)
   const [note, setNote] = useState("");
+  const [cooking, setCooking] = useState("horneada");
 
   const filteredFlavors = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return flavors;
-    return flavors.filter((f) => f.name.toLowerCase().includes(q));
-  }, [flavors, filter]);
+    const list = cooking === "frita" ? flavors.filter((f) => f.fried) : flavors;
+    if (!q) return list;
+    return list.filter((f) => f.name.toLowerCase().includes(q));
+  }, [flavors, filter, cooking]);
 
   const totalSelected = useMemo(
     () => Object.values(counts).reduce((acc, n) => acc + n, 0),
     [counts]
   );
+
+  const handleCookingChange = (val) => {
+    setCooking(val);
+    setCounts({});
+    setDoublePair([]);
+  };
 
   const handleAdjustCount = (flavor, delta) => {
     setCounts((prev) => {
@@ -105,6 +113,7 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
         flavors: {
           mode: "double",
           pair: doublePair,
+          cooking,
         },
         note,
       });
@@ -130,6 +139,7 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
         flavors: {
           mode: mode === "empanada_dozen" ? "dozen" : "fixed",
           breakdown,
+          cooking,
         },
         note,
       });
@@ -147,6 +157,7 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
         flavors: {
           mode: "single",
           breakdown,
+          cooking,
         },
         note,
       });
@@ -172,7 +183,7 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
         <div className="flex items-start justify-between gap-3 border-b border-border-subtle bg-surface-alt/60 px-5 py-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-earth">
-              Empanadas • Horno
+              Empanadas • {cooking === "horneada" ? "Horno" : "Frita"}
             </span>
             <h2 id="empanadas-modal-title" className="m-0 mt-0.5 text-lg font-extrabold text-ink">
               {product.name}
@@ -285,6 +296,26 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
             })}
           </div>
         )}
+
+        {/* Cocción */}
+        <div className="border-b border-border-subtle px-5 py-2.5">
+          <div className="flex gap-2">
+            {["horneada", "frita"].map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => handleCookingChange(opt)}
+                className={`flex-1 cursor-pointer rounded-xl border px-3 py-2 text-sm font-bold capitalize transition ${
+                  cooking === opt
+                    ? "border-brand bg-brand-soft text-brand"
+                    : "border-border-subtle bg-surface text-ink-secondary hover:border-earth"
+                }`}
+              >
+                {opt === "horneada" ? "Horneada" : "Frita"}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Buscador de gustos */}
         <div className="border-b border-border-subtle px-5 py-2.5">
