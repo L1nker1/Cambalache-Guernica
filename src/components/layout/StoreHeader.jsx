@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Clock, MapPin, ChevronDown, ChevronUp, Truck } from "lucide-react";
+import { Clock, MapPin, ChevronDown, ChevronUp, Bike } from "lucide-react";
 import { STORE_CONFIG } from "../../config/store.config";
-import { getStoreOpenStatus, getDeliveryWindowsForSlot } from "../../utils/storeUtils";
+import { getStoreOpenStatus, getDeliveryOpenStatus } from "../../utils/storeUtils";
 
 function InstagramIcon({ size = 15, className = "" }) {
   return (
@@ -37,6 +37,7 @@ const fmtDeliveryWindow = (w) => {
 export function StoreHeader() {
   const [showSchedule, setShowSchedule] = useState(false);
   const status = getStoreOpenStatus(STORE_CONFIG.schedule);
+  const deliveryStatus = getDeliveryOpenStatus(STORE_CONFIG.schedule, STORE_CONFIG.deliveryWindows);
 
   return (
     <header className="rounded-2xl border border-border-subtle bg-surface p-4 shadow-sm sm:p-5">
@@ -64,6 +65,18 @@ export function StoreHeader() {
             >
               {status.badge}
             </span>
+            {STORE_CONFIG.deliveryWindows?.length > 0 && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
+                  deliveryStatus.isOpen
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-red-100 text-red-800"
+                }`}
+              >
+                <Bike size={12} />
+                {deliveryStatus.isOpen ? "Delivery disponible" : "Delivery no disponible"}
+              </span>
+            )}
           </div>
 
           <p className="mt-1 mb-2.5 text-sm text-ink-secondary">{STORE_CONFIG.tagline}</p>
@@ -103,7 +116,7 @@ export function StoreHeader() {
 
             {STORE_CONFIG.deliveryWindows?.length > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3 py-1 font-semibold text-ink-secondary">
-                <Truck size={14} className="shrink-0" />
+                <Bike size={14} className="shrink-0" />
                 <span>
                   Delivery:{" "}
                   {STORE_CONFIG.deliveryWindows.map(fmtDeliveryWindow).join(" y ")} hs
@@ -117,26 +130,17 @@ export function StoreHeader() {
       {showSchedule && (
         <div className="mt-3.5 border-t border-border-subtle pt-3.5">
           <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2 md:grid-cols-3">
-            {STORE_CONFIG.schedule.map((slot) => {
-              const deliveryHours = getDeliveryWindowsForSlot(slot, STORE_CONFIG.deliveryWindows);
-              return (
-                <div
-                  key={slot.dayIndex}
-                  className="flex items-center justify-between py-1 text-sm"
-                >
-                  <span className="font-semibold text-ink">{slot.label}</span>
-                  <div className="text-right">
-                    <div className="text-ink-secondary">{slot.open} a {slot.close} hs</div>
-                    {deliveryHours.length > 0 && (
-                      <div className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-ink-muted">
-                        <Truck size={11} />
-                        <span>{deliveryHours.join(" · ")} hs</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {STORE_CONFIG.schedule.map((slot) => (
+              <div
+                key={slot.dayIndex}
+                className="flex items-center justify-between py-1 text-sm"
+              >
+                <span className="font-semibold text-ink">{slot.label}</span>
+                <span className="text-ink-secondary">
+                  {slot.open} a {slot.close} hs
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       )}
