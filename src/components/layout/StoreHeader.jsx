@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Clock, MapPin, ChevronDown, ChevronUp, Bike } from "lucide-react";
 import { STORE_CONFIG } from "../../config/store.config";
-import { getStoreOpenStatus, getDeliveryOpenStatus } from "../../utils/storeUtils";
+import { getStoreOpenStatus, getDeliveryOpenStatus, getDeliveryWindowsForSlot } from "../../utils/storeUtils";
 
 function InstagramIcon({ size = 15, className = "" }) {
   return (
@@ -29,15 +29,13 @@ function InstagramIcon({ size = 15, className = "" }) {
   );
 }
 
-const fmtDeliveryWindow = (w) => {
-  const trim = (t) => (t.endsWith(":00") ? t.slice(0, 2) : t);
-  return `${trim(w.open)} a ${trim(w.close)}`;
-};
-
 export function StoreHeader() {
   const [showSchedule, setShowSchedule] = useState(false);
   const status = getStoreOpenStatus(STORE_CONFIG.schedule);
   const deliveryStatus = getDeliveryOpenStatus(STORE_CONFIG.schedule, STORE_CONFIG.deliveryWindows);
+
+  const todaySlot = STORE_CONFIG.schedule.find((s) => s.dayIndex === new Date().getDay());
+  const todayDeliveryWindows = getDeliveryWindowsForSlot(todaySlot, STORE_CONFIG.deliveryWindows);
 
   return (
     <header className="rounded-2xl border border-border-subtle bg-surface p-4 shadow-sm sm:p-5">
@@ -114,12 +112,12 @@ export function StoreHeader() {
               {showSchedule ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
 
-            {STORE_CONFIG.deliveryWindows?.length > 0 && (
+            {todayDeliveryWindows.length > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-alt px-3 py-1 font-semibold text-ink-secondary">
                 <Bike size={14} className="shrink-0" />
                 <span>
                   Delivery:{" "}
-                  {STORE_CONFIG.deliveryWindows.map(fmtDeliveryWindow).join(" y ")} hs
+                  {todayDeliveryWindows.map((w) => w.replace(/:00/g, "")).join(" y ")} hs
                 </span>
               </span>
             )}
