@@ -88,6 +88,29 @@ export function getStoreOpenStatus(schedule, now = new Date()) {
   return { isOpen: false, badge: "Consultar horario", detail: "" };
 }
 
+// Horarios de delivery efectivos por día (intersección con el horario del local)
+export function getDeliveryWindowsForSlot(slot, deliveryWindows) {
+  if (!slot || !deliveryWindows?.length) return [];
+  const slotOpen = parseMinutes(slot.open);
+  const rawClose = parseMinutes(slot.close);
+  const slotClose = rawClose < slotOpen ? rawClose + 24 * 60 : rawClose;
+  const fmt = (mins) => {
+    const h = Math.floor(mins / 60) % 24;
+    const m = mins % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  };
+  const result = [];
+  for (const w of deliveryWindows) {
+    const wOpen = parseMinutes(w.open);
+    const rawWClose = parseMinutes(w.close);
+    const wClose = rawWClose < wOpen ? rawWClose + 24 * 60 : rawWClose;
+    const start = Math.max(slotOpen, wOpen);
+    const end = Math.min(slotClose, wClose);
+    if (start < end) result.push(`${fmt(start)} a ${fmt(end)}`);
+  }
+  return result;
+}
+
 // Delivery: intersección de las ventanas fijas con el horario del local
 export function getDeliveryOpenStatus(schedule, deliveryWindows, now = new Date()) {
   const storeStatus = getStoreOpenStatus(schedule, now);
