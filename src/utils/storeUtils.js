@@ -87,3 +87,38 @@ export function getStoreOpenStatus(schedule, now = new Date()) {
 
   return { isOpen: false, badge: "Consultar horario", detail: "" };
 }
+
+// Delivery: intersección de las ventanas fijas con el horario del local
+export function getDeliveryOpenStatus(schedule, deliveryWindows, now = new Date()) {
+  const storeStatus = getStoreOpenStatus(schedule, now);
+  if (!storeStatus.isOpen) {
+    return { isOpen: false, badge: storeStatus.badge, detail: storeStatus.detail };
+  }
+
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+  for (const w of deliveryWindows) {
+    const wOpen = parseMinutes(w.open);
+    const wClose = parseMinutes(w.close);
+    const inWindow =
+      wClose < wOpen
+        ? currentMinutes >= wOpen || currentMinutes < wClose
+        : currentMinutes >= wOpen && currentMinutes < wClose;
+    if (inWindow) {
+      return { isOpen: true, badge: "Delivery abierto", detail: `Cierra a las ${w.close} hs` };
+    }
+  }
+
+  // Local abierto pero fuera de ventana de delivery — próxima apertura
+  const upcoming = deliveryWindows
+    .map((w) => ({ ...w, openMin: parseMinutes(w.open) }))
+    .filter((w) => w.openMin > currentMinutes)
+    .sort((a, b) => a.openMin - b.openMin);
+  const next = upcoming[0] ?? [...deliveryWindows].sort((a, b) => parseMinutes(a.open) - parseMinutes(b.open))[0];
+
+  return {
+    isOpen: false,
+    badge: "Delivery cerrado",
+    detail: `Delivery abre a las ${next.open} hs`,
+  };
+}

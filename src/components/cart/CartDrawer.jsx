@@ -13,7 +13,7 @@ import {
 import { STORE_CONFIG } from "../../config/store.config";
 import { executeCheckout } from "../../services/payment/paymentStrategy";
 import { fetchNextOrderId } from "../../services/whatsappOrder";
-import { formatARS } from "../../utils/storeUtils";
+import { formatARS, getStoreOpenStatus, getDeliveryOpenStatus } from "../../utils/storeUtils";
 
 const ADDR_KEY = `cambalache_addr_${STORE_CONFIG.id}`;
 function loadSavedAddress() {
@@ -83,6 +83,11 @@ export function CartDrawer({
     { id: "mercadopago", label: "MercadoPago", description: "Transferencia / QR por WhatsApp" },
     { id: "efectivo", label: "Efectivo", description: "Pagás al recibir o retirar" },
   ];
+
+  const orderAvailability =
+    deliveryType === "delivery"
+      ? getDeliveryOpenStatus(STORE_CONFIG.schedule, STORE_CONFIG.deliveryWindows)
+      : getStoreOpenStatus(STORE_CONFIG.schedule);
 
   const handleConfirmOrder = async (e) => {
     e.preventDefault();
@@ -647,13 +652,26 @@ export function CartDrawer({
               </span>
             </div>
 
+            {!orderAvailability.isOpen && (
+              <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+                <span className="font-bold">{orderAvailability.badge}.</span>{" "}
+                {orderAvailability.detail}
+              </div>
+            )}
+
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !orderAvailability.isOpen}
               className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send size={16} />
-              <span>{isSubmitting ? "Generando pedido..." : "Enviar pedido por WhatsApp"}</span>
+              <span>
+                {isSubmitting
+                  ? "Generando pedido..."
+                  : !orderAvailability.isOpen
+                  ? "Pedidos no disponibles ahora"
+                  : "Enviar pedido por WhatsApp"}
+              </span>
             </button>
           </div>
         )}

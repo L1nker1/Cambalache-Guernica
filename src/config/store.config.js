@@ -36,6 +36,12 @@ export const STORE_CONFIG = {
     cacheTtlMinutes: 10,
   },
 
+  // Ventanas de delivery (se intersectan con el horario del local cada día)
+  deliveryWindows: [
+    { open: "11:00", close: "15:00" },
+    { open: "19:00", close: "01:00" },
+  ],
+
   // Horarios por día (0 = Domingo ... 6 = Sábado)
   // Nota: closeHour < openHour indica cierre después de medianoche (ej. 01:00 AM)
   schedule: [
