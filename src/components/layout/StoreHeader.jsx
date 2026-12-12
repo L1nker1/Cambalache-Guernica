@@ -63,7 +63,7 @@ export function StoreHeader() {
             >
               {status.badge}
             </span>
-            {STORE_CONFIG.deliveryWindows?.length > 0 && (
+            {STORE_CONFIG.deliveryWindows?.length > 0 && status.isOpen && (
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                   deliveryStatus.isOpen
@@ -72,7 +72,7 @@ export function StoreHeader() {
                 }`}
               >
                 <Bike size={12} />
-                {deliveryStatus.isOpen ? "Delivery disponible" : "Delivery no disponible"}
+                {deliveryStatus.isOpen ? "Delivery disponible" : deliveryStatus.badge}
               </span>
             )}
           </div>

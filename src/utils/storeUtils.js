@@ -139,9 +139,10 @@ export function getDeliveryOpenStatus(schedule, deliveryWindows, now = new Date(
     .sort((a, b) => a.openMin - b.openMin);
   const next = upcoming[0] ?? [...deliveryWindows].sort((a, b) => parseMinutes(a.open) - parseMinutes(b.open))[0];
 
+  const nextTime = next.open.replace(/:00$/, "");
   return {
     isOpen: false,
-    badge: "Delivery cerrado",
+    badge: `Delivery a partir de las ${nextTime}`,
     detail: `Delivery abre a las ${next.open} hs`,
   };
 }
