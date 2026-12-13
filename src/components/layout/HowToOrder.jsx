@@ -23,7 +23,9 @@ const STEPS = [
 
 export function HowToOrder() {
   return (
-    <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+    <div className="mt-4">
+      <h2 className="mb-3 text-sm font-bold text-ink-secondary">¿Cómo pedir?</h2>
+    <div className="grid grid-cols-3 gap-2 sm:gap-3">
       {STEPS.map((step, i) => (
         <div
           key={i}
@@ -45,6 +47,7 @@ export function HowToOrder() {
           </div>
         </div>
       ))}
+    </div>
     </div>
   );
 }
