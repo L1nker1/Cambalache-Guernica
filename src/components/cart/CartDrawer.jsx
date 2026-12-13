@@ -9,6 +9,7 @@ import {
   Wallet,
   CreditCard,
   Send,
+  MessageCircle,
 } from "lucide-react";
 import { STORE_CONFIG } from "../../config/store.config";
 import { executeCheckout } from "../../services/payment/paymentStrategy";
@@ -46,6 +47,7 @@ export function CartDrawer({
   const [formError, setFormError] = useState("");
   const [pendingRestoreItems, setPendingRestoreItems] = useState(null);
   const [confirmedOrderCode, setConfirmedOrderCode] = useState(null);
+  const [confirmedWhatsappUrl, setConfirmedWhatsappUrl] = useState(null);
   const [cashMode, setCashMode] = useState("exact"); // "exact" | "custom"
   const [copiedField, setCopiedField] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -131,6 +133,7 @@ export function CartDrawer({
         window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
         onClearCart();
         setConfirmedOrderCode(orderCode);
+        setConfirmedWhatsappUrl(result.whatsappUrl);
       }
     } finally {
       setIsSubmitting(false);
@@ -152,37 +155,52 @@ export function CartDrawer({
       >
         {/* Pantalla de confirmación de pedido enviado */}
         {confirmedOrderCode && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-surface px-8 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-4xl">
-              ✅
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-surface px-8 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+              <MessageCircle size={32} className="text-emerald-700" />
             </div>
             <div className="space-y-1">
-              <h2 className="m-0 text-xl font-extrabold text-ink">¡Pedido enviado!</h2>
+              <h2 className="m-0 text-xl font-extrabold text-ink">¡Ya casi está!</h2>
               <p className="m-0 text-sm text-ink-secondary">
-                Tu pedido fue enviado a WhatsApp correctamente.
+                Abrimos WhatsApp con tu pedido listo para enviar.
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-brand bg-brand-soft px-8 py-4">
-              <p className="m-0 text-xs font-bold uppercase tracking-widest text-ink-secondary">
+            <div className="w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-left">
+              <p className="m-0 text-sm font-bold text-amber-900">
+                Enviá el mensaje para completar tu pedido.
+              </p>
+              <p className="m-0 mt-1 text-xs text-amber-800">
+                Si cerraste WhatsApp sin enviarlo, usá el botón de abajo.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border-subtle bg-surface-alt px-6 py-3">
+              <p className="m-0 text-[11px] font-bold uppercase tracking-widest text-ink-secondary">
                 Número de pedido
               </p>
-              <p className="m-0 text-3xl font-extrabold text-brand">
+              <p className="m-0 text-2xl font-extrabold text-brand">
                 #{confirmedOrderCode}
               </p>
             </div>
-            <p className="m-0 text-xs text-ink-muted">
-              Guardá este número para consultas sobre tu pedido.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setConfirmedOrderCode(null);
-                onClose();
-              }}
-              className="cursor-pointer rounded-full bg-brand px-8 py-3 text-sm font-extrabold text-white hover:bg-brand-hover"
-            >
-              Cerrar
-            </button>
+            <div className="flex w-full flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => window.open(confirmedWhatsappUrl, "_blank", "noopener,noreferrer")}
+                className="cursor-pointer rounded-full bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-emerald-700"
+              >
+                Abrir WhatsApp
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmedOrderCode(null);
+                  setConfirmedWhatsappUrl(null);
+                  onClose();
+                }}
+                className="cursor-pointer rounded-full border border-border-subtle px-6 py-2.5 text-sm font-semibold text-ink-secondary hover:bg-surface-alt"
+              >
+                Ya lo envié — Cerrar
+              </button>
+            </div>
           </div>
         )}
 
