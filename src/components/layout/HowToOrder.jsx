@@ -17,7 +17,7 @@ const STEPS = [
     icon: Send,
     label: "Paso 3",
     title: "Enviá por WhatsApp",
-    desc: "El mensaje ya viene armado. Solo tocás enviar.",
+    desc: "El mensaje ya viene armado. Es importante que lo envíes para que podamos comenzar tu pedido.",
   },
 ];
 
