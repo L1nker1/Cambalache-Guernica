@@ -388,7 +388,7 @@ export function CartDrawer({
                     }`}
                   >
                     <Store size={16} />
-                    <span>Retiro</span>
+                    <span>Retiro por el local</span>
                   </button>
                 </div>
 

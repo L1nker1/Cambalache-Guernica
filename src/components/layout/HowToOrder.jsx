@@ -11,7 +11,7 @@ const STEPS = [
     icon: MapPin,
     label: "Paso 2",
     title: "Elegí y completá",
-    desc: "Delivery o retiro, tu nombre, dirección y forma de pago.",
+    desc: "Delivery o retirar por el local, tu nombre, dirección y forma de pago.",
   },
   {
     icon: Send,
