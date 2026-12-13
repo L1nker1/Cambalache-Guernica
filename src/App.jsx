@@ -6,6 +6,7 @@ import { useCart } from "./hooks/useCart";
 import { SplashIntro } from "./components/layout/SplashIntro";
 import { StoreHeader } from "./components/layout/StoreHeader";
 import { CategoryNav } from "./components/layout/CategoryNav";
+import { HowToOrder } from "./components/layout/HowToOrder";
 import { CategorySection } from "./catalog/CategorySection";
 import { ProductModal } from "./modals/ProductModal";
 import { EmpanadasModal } from "./modals/EmpanadasModal";
@@ -163,6 +164,8 @@ export function App() {
           viewAll={viewAll}
           onToggleViewAll={setViewAll}
         />
+
+        {!searchQuery && <HowToOrder />}
 
         <main className="mt-2">
           {menuState.loading ? (
