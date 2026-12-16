@@ -478,7 +478,7 @@ export const FALLBACK_PRODUCTS = [
   },
 
   // Minutas
-  makeMinuta("mn-mila-ternera-pollo", "Minutas", "Milanesa", "Ternera o pollo.", 12000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-sola", "Minutas", "Milanesa", "Ternera o pollo.", 12000, false, [TIPO_MILA_GROUP]),
   makeMinuta("mn-mila-guarnicion", "Minutas", "Milanesa con Fritas o Ensalada", "Ternera o pollo, con guarnición.", 17000, true, [TIPO_MILA_GROUP]),
   makeMinuta("mn-mila-completa", "Minutas", "Milanesa Completa", "Con papas fritas y huevo frito.", 20000, false, [TIPO_MILA_GROUP]),
   makeMinuta("mn-mila-napo", "Minutas", "Milanesa a la Napolitana", "Salsa, muzzarella y jamón; con fritas, puré o ensalada.", 20000, true, [TIPO_MILA_GROUP]),
