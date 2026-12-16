@@ -494,9 +494,9 @@ export const FALLBACK_PRODUCTS = [
   makeMinuta("mn-lomo-roquefort", "Minutas", "Lomo al Roquefort", "Crema y roquefort con papas noisette.", 24000, false),
 
   // Entre panes y hamburguesas
-  makeMinuta("ep-mila-sola", "Entre Panes", "Sándwich de Milanesa", "Sándwich de milanesa. Con guarnición de papas fritas.", 17000, false),
-  makeMinuta("ep-mila-jamon-queso", "Entre Panes", "Sándwich de Milanesa con Jamón y Queso", "Sándwich de milanesa con jamón y queso. Con guarnición de papas fritas.", 18000, false),
-  makeMinuta("ep-mila-completa", "Entre Panes", "Sándwich de Milanesa Completa", "Sándwich de milanesa completa. Con guarnición de papas fritas.", 20000, false),
+  makeMinuta("ep-mila-sola", "Entre Panes", "Sándwich de Milanesa", "Sándwich de milanesa. Con guarnición de papas fritas.", 17000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("ep-mila-jamon-queso", "Entre Panes", "Sándwich de Milanesa con Jamón y Queso", "Sándwich de milanesa con jamón y queso. Con guarnición de papas fritas.", 18000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("ep-mila-completa", "Entre Panes", "Sándwich de Milanesa Completa", "Sándwich de milanesa completa. Con guarnición de papas fritas.", 20000, false, [TIPO_MILA_GROUP]),
   makeMinuta("ep-churrasquito", "Entre Panes", "Sándwich de Churrasquito de Bife de Chorizo", "Sándwich de churrasquito de bife de chorizo. Con guarnición de papas fritas.", 22000, false),
   makeMinuta("ep-churrasquito-jamon-queso", "Entre Panes", "Sándwich de Churrasquito con Jamón y Queso", "Sándwich de churrasquito con jamón y queso. Con guarnición de papas fritas.", 23000, false),
   makeMinuta("ep-churrasquito-completo", "Entre Panes", "Sándwich de Churrasquito Completo", "Sándwich de churrasquito completo. Con guarnición de papas fritas.", 24000, false),
