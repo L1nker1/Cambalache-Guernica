@@ -30,6 +30,17 @@ const GARNISH_INCLUDED_OPTIONS = [
   { id: "guarn-ensalada", label: "Ensalada mixta", priceDelta: 0 },
 ];
 
+const TIPO_MILA_GROUP = {
+  id: "tipo-mila",
+  title: "Tipo de milanesa",
+  type: "radio",
+  required: true,
+  options: [
+    { id: "tipo-ternera", label: "Ternera", priceDelta: 0 },
+    { id: "tipo-pollo", label: "Pollo", priceDelta: 0 },
+  ],
+};
+
 const BURGER_EXTRAS = [
   { id: "burger-medallon", label: "Medallón extra", priceDelta: 2500, maxQty: 5 },
 ];
@@ -113,8 +124,8 @@ function makeBurger(id, name, description, price) {
   };
 }
 
-function makeMinuta(id, category, name, description, price, withGarnish = true) {
-  const groups = [];
+function makeMinuta(id, category, name, description, price, withGarnish = true, extraGroups = []) {
+  const groups = [...extraGroups];
   if (withGarnish) {
     groups.push({
       id: "guarnicion",
@@ -467,15 +478,15 @@ export const FALLBACK_PRODUCTS = [
   },
 
   // Minutas
-  makeMinuta("mn-mila-ternera-pollo", "Minutas", "Milanesa de Ternera o Pollo", "Elegí ternera o pollo.", 12000, false),
-  makeMinuta("mn-mila-guarnicion", "Minutas", "Milanesa con Fritas o Ensalada", "Milanesa acompañada con fritas o ensalada.", 17000),
-  makeMinuta("mn-mila-completa", "Minutas", "Milanesa Completa", "Con papas fritas y huevo frito.", 20000, false),
-  makeMinuta("mn-mila-napo", "Minutas", "Milanesa a la Napolitana", "Salsa, muzzarella y jamón; con fritas, puré o ensalada.", 20000),
-  makeMinuta("mn-mila-suiza", "Minutas", "Milanesa a la Suiza", "Muzzarella y fritas.", 22000, false),
-  makeMinuta("mn-mila-pizzaiola", "Minutas", "Milanesa Pizzaiola", "Salsa, muzzarella y anchoas; con fritas, puré o ensalada.", 22000),
-  makeMinuta("mn-mila-cheddar", "Minutas", "Milanesa con Cheddar y Bacón", "Con fritas, puré o ensalada.", 22000),
-  makeMinuta("mn-mila-roquefort", "Minutas", "Milanesa al Roquefort", "Muzzarella y roquefort; con fritas, puré o ensalada.", 22000),
-  makeMinuta("mn-milargenta", "Minutas", "Milargenta", "Milanesa con tallarines a la crema y huevo frito.", 24000, false),
+  makeMinuta("mn-mila-ternera-pollo", "Minutas", "Milanesa", "Ternera o pollo.", 12000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-guarnicion", "Minutas", "Milanesa con Fritas o Ensalada", "Ternera o pollo, con guarnición.", 17000, true, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-completa", "Minutas", "Milanesa Completa", "Con papas fritas y huevo frito.", 20000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-napo", "Minutas", "Milanesa a la Napolitana", "Salsa, muzzarella y jamón; con fritas, puré o ensalada.", 20000, true, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-suiza", "Minutas", "Milanesa a la Suiza", "Muzzarella y fritas.", 22000, false, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-pizzaiola", "Minutas", "Milanesa Pizzaiola", "Salsa, muzzarella y anchoas; con fritas, puré o ensalada.", 22000, true, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-cheddar", "Minutas", "Milanesa con Cheddar y Bacón", "Con fritas, puré o ensalada.", 22000, true, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-mila-roquefort", "Minutas", "Milanesa al Roquefort", "Muzzarella y roquefort; con fritas, puré o ensalada.", 22000, true, [TIPO_MILA_GROUP]),
+  makeMinuta("mn-milargenta", "Minutas", "Milargenta", "Milanesa con tallarines a la crema y huevo frito.", 24000, false, [TIPO_MILA_GROUP]),
   makeMinuta("mn-churrasquito", "Minutas", "Churrasquito de Bife de Chorizo", "Con papas fritas, puré o ensalada.", 20000),
   makeMinuta("mn-churrasquito-completo", "Minutas", "Churrasquito de Bife de Chorizo Completo", "Con papas fritas, puré, ensalada y huevo frito.", 22000),
   makeMinuta("mn-lomo-champignone", "Minutas", "Lomo al Champignone", "Crema y champignones con papas noisette.", 24000, false),
