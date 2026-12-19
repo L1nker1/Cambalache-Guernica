@@ -60,6 +60,13 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
     [counts]
   );
 
+  const totalSelectedAll = useMemo(
+    () =>
+      Object.values(countsByMode.horneada).reduce((acc, n) => acc + n, 0) +
+      Object.values(countsByMode.frita).reduce((acc, n) => acc + n, 0),
+    [countsByMode]
+  );
+
   const handleCookingChange = (val) => {
     setCooking(val);
   };
@@ -96,13 +103,13 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
       ? doublePair.length === 2
       : mode === "empanada_dozen" || mode === "empanada_fixed"
       ? totalSelected === targetCount
-      : totalSelected >= 1);
+      : totalSelectedAll >= 1);
 
   const computedTotal = useMemo(() => {
     const base = Number(product.basePrice || 0);
-    if (mode === "empanada_single") return base * totalSelected;
+    if (mode === "empanada_single") return base * totalSelectedAll;
     return base;
-  }, [mode, product.basePrice, totalSelected]);
+  }, [mode, product.basePrice, totalSelectedAll]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -157,23 +164,31 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
         note,
       });
     } else {
-      onConfirmAdd({
-        productId: product.id,
-        category: product.category,
-        name: `Empanadas (${totalSelected} un.)`,
-        description: "",
-        flowType: "empanada_single",
-        unitPrice: computedTotal,
-        consultPrice: false,
-        quantity: 1,
-        selectedOptions: baseSelectedOptions,
-        flavors: {
-          mode: "single",
-          breakdown,
-          cooking,
-        },
-        note,
-      });
+      const base = Number(product.basePrice || 0);
+      for (const cookingMode of ["horneada", "frita"]) {
+        const modeBreakdown = Object.entries(countsByMode[cookingMode])
+          .filter(([, qty]) => qty > 0)
+          .map(([flavor, qty]) => ({ flavor, qty }));
+        if (modeBreakdown.length === 0) continue;
+        const modeTotal = modeBreakdown.reduce((acc, { qty }) => acc + qty, 0);
+        onConfirmAdd({
+          productId: product.id,
+          category: product.category,
+          name: `Empanadas (${modeTotal} un.)`,
+          description: "",
+          flowType: "empanada_single",
+          unitPrice: base * modeTotal,
+          consultPrice: false,
+          quantity: 1,
+          selectedOptions: baseSelectedOptions,
+          flavors: {
+            mode: "single",
+            breakdown: modeBreakdown,
+            cooking: cookingMode,
+          },
+          note,
+        });
+      }
     }
 
     onClose();
@@ -230,7 +245,7 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
             )}
             {mode === "empanada_single" && (
               <p className="mt-1 mb-0 text-xs text-ink-secondary sm:text-sm">
-                {formatARS(product.basePrice)} c/u — Seleccionadas: {totalSelected}
+                {formatARS(product.basePrice)} c/u — Seleccionadas: {totalSelectedAll}
               </p>
             )}
           </div>
