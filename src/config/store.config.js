@@ -49,7 +49,7 @@ export const STORE_CONFIG = {
     { dayIndex: 2, label: "Martes", open: "10:00", close: "01:00" },
     { dayIndex: 3, label: "Miércoles", open: "10:00", close: "01:00" },
     { dayIndex: 4, label: "Jueves", open: "10:00", close: "01:00" },
-    { dayIndex: 5, label: "Viernes", open: "22:00", close: "01:00" },
+    { dayIndex: 5, label: "Viernes", open: "10:00", close: "01:00" },
     { dayIndex: 6, label: "Sábado", open: "10:00", close: "01:00" },
     { dayIndex: 0, label: "Domingo", open: "17:00", close: "01:00" },
   ],
