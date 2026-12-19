@@ -313,6 +313,11 @@ export function CartDrawer({
                                 .map((g) => `${g.qty} ${g.flavor}`)
                                 .join(", ")}`
                             : null}
+                          {item.flavors.cooking && (
+                            <span className="ml-2 font-semibold">
+                              · {item.flavors.cooking === "frita" ? "Frita" : "Horneada"}
+                            </span>
+                          )}
                         </div>
                       )}
 
