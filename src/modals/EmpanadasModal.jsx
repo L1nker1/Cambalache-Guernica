@@ -28,10 +28,25 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
   const baseGroups = (product.optionGroups || []).filter((g) => /^base/.test(g.id));
   const [selectedBases, setSelectedBases] = useState({});
   const [filter, setFilter] = useState("");
-  const [counts, setCounts] = useState({}); // { [flavor]: qty } (para single y dozen)
-  const [doublePair, setDoublePair] = useState([]); // [flavor1, flavor2] (para double)
+  const [countsByMode, setCountsByMode] = useState({ horneada: {}, frita: {} });
+  const [doublePairByMode, setDoublePairByMode] = useState({ horneada: [], frita: [] });
   const [note, setNote] = useState("");
   const [cooking, setCooking] = useState("horneada");
+
+  const counts = countsByMode[cooking];
+  const doublePair = doublePairByMode[cooking];
+
+  const setCounts = (updater) =>
+    setCountsByMode((prev) => ({
+      ...prev,
+      [cooking]: typeof updater === "function" ? updater(prev[cooking]) : updater,
+    }));
+
+  const setDoublePair = (updater) =>
+    setDoublePairByMode((prev) => ({
+      ...prev,
+      [cooking]: typeof updater === "function" ? updater(prev[cooking]) : updater,
+    }));
 
   const filteredFlavors = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -47,8 +62,6 @@ export function EmpanadasModal({ product, flavors, onClose, onConfirmAdd }) {
 
   const handleCookingChange = (val) => {
     setCooking(val);
-    setCounts({});
-    setDoublePair([]);
   };
 
   const handleAdjustCount = (flavor, delta) => {
